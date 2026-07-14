@@ -1,0 +1,775 @@
+/* Application Layout and Component Styles */
+
+/* 1. Auth Page Centering Layout */
+.center-screen {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.center-screen::before,
+.center-screen::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  animation: floatBg 9s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.center-screen::before {
+  width: 340px;
+  height: 340px;
+  top: -100px;
+  left: -100px;
+}
+
+.center-screen::after {
+  width: 260px;
+  height: 260px;
+  bottom: -80px;
+  right: -60px;
+  animation-delay: 2.5s;
+}
+
+/* 2. Authentication Cards */
+.auth-card {
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+  width: 100%;
+  max-width: 420px;
+  padding: 36px;
+  position: relative;
+  z-index: 2;
+  animation: bounceIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.auth-card h1 {
+  font-size: 22px;
+  color: var(--primary-dark);
+  margin-bottom: 6px;
+  text-align: center;
+  animation: fadeInDown 0.6s ease;
+}
+
+.auth-card p.sub {
+  text-align: center;
+  color: var(--muted);
+  margin-bottom: 24px;
+  font-size: 13px;
+  animation: fadeIn 0.8s ease;
+}
+
+/* 3. Fields & Inputs */
+.field {
+  margin-bottom: 16px;
+  animation: fadeInUp 0.5s ease both;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 14px;
+  outline: none;
+  transition: all 0.25s ease;
+  background: var(--card);
+  color: var(--text);
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+  transform: translateY(-1px);
+}
+
+/* 4. Buttons styling */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(79, 70, 229, 0.3);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none !important;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background: var(--primary);
+  color: #fff;
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.25);
+}
+
+.btn-success {
+  background: var(--success);
+}
+
+.btn-success:hover {
+  background: #15803d;
+  box-shadow: 0 8px 18px rgba(22, 163, 74, 0.3);
+}
+
+.btn-danger {
+  background: var(--danger);
+}
+
+.btn-danger:hover {
+  background: #b91c1c;
+  box-shadow: 0 8px 18px rgba(220, 38, 38, 0.3);
+}
+
+.btn-sm {
+  width: auto;
+  padding: 7px 14px;
+  font-size: 13px;
+}
+
+.ripple-span {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+  pointer-events: none;
+}
+
+.btn-spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+.link-row {
+  text-align: center;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.link-row a {
+  color: var(--primary);
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.link-row a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+}
+
+/* 5. Messages alert boxes */
+.msg {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-bottom: 14px;
+  animation: shakeMsg 0.4s ease;
+}
+
+@keyframes shakeMsg {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+.msg.error {
+  background: #fee2e2;
+  color: var(--danger);
+}
+
+.msg.success {
+  background: #dcfce7;
+  color: var(--success);
+  animation: fadeIn 0.4s ease;
+}
+
+/* 6. Layout Shell & Navigation */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  animation: fadeIn 0.5s ease;
+}
+
+.sidebar {
+  width: 250px;
+  background: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+  color: #fff;
+  padding: 24px 0;
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.sidebar .brand {
+  padding: 0 24px 24px 24px;
+  font-size: 18px;
+  font-weight: 700;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 16px;
+  animation: slideInLeft 0.5s ease;
+}
+
+.sidebar .nav-item {
+  padding: 13px 24px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #c7d2fe;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s ease;
+  position: relative;
+  animation: slideInLeft 0.5s ease both;
+}
+
+.sidebar .nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  padding-left: 29px;
+}
+
+.sidebar .nav-item.active {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+.sidebar .nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: #fff;
+}
+
+.main-content {
+  flex: 1;
+  padding: 28px;
+  overflow-x: auto;
+  background: var(--bg);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 12px;
+  animation: fadeInDown 0.5s ease;
+}
+
+.topbar h2 {
+  font-size: 22px;
+  color: var(--text);
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  padding: 8px 16px;
+  border-radius: 30px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition: all 0.2s ease;
+}
+
+.user-chip:hover {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.user-chip .avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 14px;
+  animation: pulseGlow 2.4s infinite;
+}
+
+/* 7. Dashboard Stats Panels */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 18px;
+  margin-bottom: 26px;
+}
+
+.stat-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  border-left: 5px solid var(--primary);
+  transition: all 0.25s ease;
+  animation: fadeInUp 0.5s ease both;
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.stat-card h3 {
+  font-size: 28px;
+  color: var(--text);
+}
+
+.stat-card p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+/* 8. Container boxes */
+.card-box {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--border);
+  margin-bottom: 22px;
+  animation: fadeInUp 0.5s ease both;
+}
+
+.card-box h3 {
+  font-size: 16px;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+/* 9. Grid Systems */
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* 10. Table Elements */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  color: var(--text);
+}
+
+th, td {
+  text-align: left;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+  background: rgba(248, 250, 252, 0.05);
+}
+
+tbody tr {
+  animation: fadeIn 0.4s ease both;
+  transition: background 0.2s;
+}
+
+tbody tr:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+/* 11. Badges & Options */
+.badge {
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-block;
+  animation: scaleIn 0.3s ease;
+  text-align: center;
+}
+
+.badge.Pending { background: #fef3c7; color: var(--warning); }
+.badge.Approved { background: #dcfce7; color: var(--success); }
+.badge.Rejected { background: #fee2e2; color: var(--danger); }
+.badge.active { background: #dcfce7; color: var(--success); }
+.badge.inactive { background: #fee2e2; color: var(--danger); }
+.badge.NotApplicable { background: #e2e8f0; color: var(--muted); }
+
+.option-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.option-card {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 26px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.25s ease;
+  border: 2px solid transparent;
+  animation: scaleIn 0.4s ease both;
+}
+
+.option-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.08);
+  border-color: var(--primary-light);
+}
+
+.option-card .icon {
+  font-size: 36px;
+  margin-bottom: 10px;
+  transition: transform 0.3s ease;
+}
+
+.option-card:hover .icon {
+  transform: scale(1.15) rotate(-4deg);
+}
+
+.option-card h4 {
+  font-size: 16px;
+  color: var(--text);
+}
+
+.option-card p {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+/* Filters Panel */
+.filters-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.filters-row input,
+.filters-row select {
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 13px;
+  transition: all 0.2s;
+  background: var(--card);
+  color: var(--text);
+}
+
+.filters-row input:focus,
+.filters-row select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.remark-input {
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 12px;
+  width: 130px;
+  transition: all 0.2s;
+  background: var(--card);
+  color: var(--text);
+}
+
+.remark-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+/* 12. States & Skeletons */
+.empty-state {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+  font-size: 13px;
+  animation: fadeIn 0.5s ease;
+}
+
+.error-state {
+  text-align: center;
+  padding: 30px;
+  color: var(--danger);
+  font-size: 13px;
+  animation: fadeIn 0.5s ease;
+}
+
+.error-state button {
+  margin-top: 10px;
+  display: inline-block;
+  width: auto;
+}
+
+.skeleton-row td {
+  height: 22px;
+}
+
+.skeleton-bar {
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--border) 25%, rgba(129, 140, 248, 0.1) 37%, var(--border) 63%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+/* 13. Toast Notifications Overlay */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: calc(100vw - 40px);
+}
+
+.toast {
+  min-width: 260px;
+  max-width: 340px;
+  background: #1e293b;
+  color: #fff;
+  padding: 14px 18px;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  animation: toastIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.toast.removing {
+  animation: toastOut 0.3s ease forwards;
+}
+
+.toast.success { border-left: 4px solid var(--success); }
+.toast.error { border-left: 4px solid var(--danger); }
+.toast.info { border-left: 4px solid var(--secondary); }
+
+.toast .toast-icon {
+  font-size: 16px;
+}
+
+/* 14. Modals and Dialog Overlays */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.25s ease;
+  padding: 16px;
+}
+
+.modal-box {
+  background: var(--card);
+  border-radius: 14px;
+  padding: 28px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2);
+  animation: bounceIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-box h3 {
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+/* 15. Loader Screens */
+.loader-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(241, 245, 249, 0.85);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 14px;
+  z-index: 2000;
+  transition: all 0.3s ease;
+}
+
+body.dark-mode .loader-overlay {
+  background: rgba(15, 23, 42, 0.85);
+}
+
+.loader-ring {
+  width: 52px;
+  height: 52px;
+  border: 5px solid var(--border);
+  border-top-color: var(--primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.loader-text {
+  font-size: 13px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.top-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--secondary), var(--primary));
+  z-index: 3000;
+  width: 0%;
+  transition: width 0.3s ease;
+}
+
+/* 16. Mobile Sidebar toggles */
+.menu-toggle {
+  display: none;
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.menu-toggle:hover {
+  background: var(--primary-dark);
+}
+
+.sidebar-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 90;
+}
+
+.sidebar-overlay.show {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+/* Responsive Overrides */
+@media(max-width: 768px) {
+  .sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    height: 100%;
+    z-index: 100;
+    box-shadow: 10px 0 30px rgba(0,0,0,0.15);
+  }
+
+  .sidebar.open {
+    left: 0;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .grid-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .stat-cards {
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  }
+
+  table {
+    font-size: 12px;
+  }
+
+  .menu-toggle {
+    display: inline-block;
+  }
+}
+
+@media(max-width: 480px) {
+  .auth-card {
+    padding: 24px;
+  }
+
+  .topbar h2 {
+    font-size: 18px;
+  }
+}
